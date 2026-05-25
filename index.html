@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsApp Contact Collector</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    p {
+      text-align: center;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .save-btn {
+      background: #25D366;
+      color: white;
+    }
+
+    .download-btn {
+      background: #111;
+      color: white;
+    }
+
+    .list {
+      margin-top: 20px;
+      max-height: 200px;
+      overflow-y: auto;
+      border-top: 1px solid #ddd;
+      padding-top: 10px;
+    }
+
+    .contact-item {
+      padding: 8px;
+      background: #f7f7f7;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>WhatsApp Contact Collector</h1>
+    <p>Enter your WhatsApp number below</p>
+
+    <input type="text" id="name" placeholder="Full Name" />
+    <input type="tel" id="phone" placeholder="WhatsApp Number" />
+
+    <button class="save-btn" onclick="saveContact()">Save Contact</button>
+    <button class="download-btn" onclick="downloadVCF()">Download VCF</button>
+
+    <div class="list" id="contactList"></div>
+  </div>
+
+  <script>
+    let contacts = JSON.parse(localStorage.getItem('contacts')) || [];
